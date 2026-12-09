@@ -4,10 +4,16 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #101114;
-    color: white;
+    color: #ffffff;
     font-family: Arial, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
 }
 
 header {
@@ -18,10 +24,12 @@ header {
 
 nav {
     max-width: 1200px;
-    margin: auto;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
@@ -31,10 +39,16 @@ nav {
     letter-spacing: 3px;
 }
 
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
 nav a {
-    color: white;
+    color: #ffffff;
     text-decoration: none;
-    margin-left: 20px;
+    transition: color 0.2s;
 }
 
 nav a:hover {
@@ -42,37 +56,39 @@ nav a:hover {
 }
 
 .hero {
-    height: 550px;
+    min-height: 550px;
+    padding: 60px 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
     background:
-    linear-gradient(#0009, #000b),
-    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600")
-    center/cover;
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.75)),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600") center / cover no-repeat;
 }
 
 .hero h1 {
-    font-size: 75px;
+    font-size: clamp(42px, 7vw, 75px);
     margin-bottom: 15px;
 }
 
 .hero p {
+    max-width: 650px;
+    margin: 0 auto 30px;
     font-size: 20px;
-    color: #ddd;
-    margin-bottom: 30px;
+    color: #dddddd;
 }
 
 .btn {
     background: #a52b2b;
-    color: white;
+    color: #ffffff;
     padding: 14px 30px;
     border: none;
     text-decoration: none;
     cursor: pointer;
     font-size: 16px;
     display: inline-block;
+    transition: background 0.2s;
 }
 
 .btn:hover {
@@ -81,27 +97,28 @@ nav a:hover {
 
 section {
     max-width: 1200px;
-    margin: auto;
+    margin: 0 auto;
     padding: 70px 20px;
 }
 
 h2 {
     text-align: center;
-    font-size: 36px;
+    font-size: clamp(28px, 4vw, 36px);
     color: #d6a64b;
     margin-bottom: 20px;
 }
 
 .description {
+    max-width: 750px;
+    margin: 0 auto 40px;
     text-align: center;
-    color: #aaa;
-    margin-bottom: 40px;
+    color: #aaaaaa;
     line-height: 1.6;
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 25px;
 }
 
@@ -109,7 +126,7 @@ h2 {
     background: #202126;
     border: 1px solid #38383d;
     overflow: hidden;
-    transition: 0.3s;
+    transition: transform 0.3s, border-color 0.3s;
 }
 
 .card:hover {
@@ -119,10 +136,11 @@ h2 {
 
 .card img {
     width: 100%;
-    height: 300px;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: top;
     display: block;
+    background: #16171b;
 }
 
 .card-content {
@@ -136,7 +154,7 @@ h2 {
 }
 
 .card p {
-    color: #bbb;
+    color: #bbbbbb;
     line-height: 1.6;
 }
 
@@ -146,15 +164,15 @@ h2 {
 
 .roles {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 15px;
     margin-top: 30px;
 }
 
 .role {
     background: #25262c;
-    border: 1px solid #444;
-    padding: 25px 10px;
+    border: 1px solid #444444;
+    padding: 25px 15px;
     text-align: center;
 }
 
@@ -164,12 +182,15 @@ h2 {
 }
 
 .role p {
-    color: #aaa;
+    color: #aaaaaa;
     font-size: 14px;
 }
 
 .choose-box {
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
 }
 
 select {
@@ -177,46 +198,35 @@ select {
     max-width: 100%;
     padding: 13px;
     background: #202126;
-    color: white;
-    border: 1px solid #555;
-    margin-bottom: 20px;
+    color: #ffffff;
+    border: 1px solid #555555;
+    font-size: 16px;
 }
 
 .result {
+    width: 100%;
     max-width: 450px;
-    margin: 20px auto;
     padding: 20px;
     background: #202126;
     border-left: 4px solid #a52b2b;
-    color: white;
+    color: #ffffff;
+    text-align: left;
 }
 
 footer {
     background: #090a0c;
     text-align: center;
     padding: 25px;
-    color: #888;
+    color: #888888;
 }
 
-@media(max-width: 750px) {
+@media (max-width: 750px) {
     nav {
         flex-direction: column;
-        gap: 20px;
+        justify-content: center;
     }
 
-    nav a {
-        margin: 5px;
-    }
-
-    .hero h1 {
-        font-size: 45px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .roles {
-        grid-template-columns: repeat(2, 1fr);
+    .nav-links {
+        justify-content: center;
     }
 }
